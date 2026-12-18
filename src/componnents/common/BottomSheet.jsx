@@ -14,7 +14,13 @@ export default function BottomSheet({ children, ...props }) {
       backdrop="blur"
       classNames={{
         base: [
-          "h-[85dvh] max-h-[85dvh] rounded-t-3xl pt-3",
+          // 85 % de l'écran, mais jamais plus que la zone visible au-dessus du
+          // clavier mobile : HeroUI pose --visual-viewport-height (hauteur du
+          // visualViewport) sur le wrapper, qui rétrécit quand le clavier s'ouvre.
+          // Avec une hauteur fixe, le haut du panneau (titre + champs) sortait de l'écran.
+          "h-[min(85dvh,calc(var(--visual-viewport-height,100dvh)_-_0.75rem))]",
+          "max-h-[min(85dvh,calc(var(--visual-viewport-height,100dvh)_-_0.75rem))]",
+          "rounded-t-3xl pt-3",
           "bg-[var(--neu-surface)] shadow-[0_-10px_30px_-10px_var(--neu-shadow-dark)]",
           "sm:mx-auto sm:max-w-lg",
           // Poignée en haut du panneau
